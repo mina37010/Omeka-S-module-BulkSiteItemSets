@@ -1,0 +1,26 @@
+<?php
+$list = function (array $ids): string {
+    if (!$ids) {
+        return $this->translate('None');
+    }
+    $preview = array_slice($ids, 0, 200);
+    $suffix = count($ids) > count($preview) ? sprintf($this->translate(' ... (%d total)'), count($ids)) : '';
+    return implode(', ', $preview) . $suffix;
+};
+?>
+<table class="tablesaw" data-tablesaw-mode="stack">
+    <tbody>
+        <tr><th><?php echo $this->translate('Site'); ?></th><td><?php echo $this->escapeHtml($report['site_title']); ?> (#<?php echo (int) $report['site_id']; ?>)</td></tr>
+        <tr><th><?php echo $this->translate('Mode'); ?></th><td><?php echo $this->escapeHtml($report['mode']); ?></td></tr>
+        <tr><th><?php echo $this->translate('Input source'); ?></th><td><?php echo $this->escapeHtml($report['source'] ?? 'all'); ?></td></tr>
+        <?php if (isset($report['query_total'])): ?>
+        <tr><th><?php echo $this->translate('Query results'); ?></th><td><?php echo (int) $report['query_total']; ?></td></tr>
+        <?php endif; ?>
+        <tr><th><?php echo $this->translate('Current Site Item Sets'); ?></th><td><?php echo (int) $report['current_count']; ?></td></tr>
+        <tr><th><?php echo $this->translate('Selected Item Sets'); ?></th><td><?php echo (int) $report['input_count']; ?></td></tr>
+        <tr><th><?php echo $this->translate('Unique selected Item Sets'); ?></th><td><?php echo (int) $report['unique_count']; ?></td></tr>
+        <tr><th><?php echo $this->translate('Final count'); ?></th><td><?php echo (int) $report['final_count']; ?></td></tr>
+        <tr><th><?php echo $this->translate('IDs to add'); ?></th><td><?php echo $this->escapeHtml($list($report['added_ids'])); ?></td></tr>
+        <tr><th><?php echo $this->translate('IDs to remove'); ?></th><td><?php echo $this->escapeHtml($list($report['removed_ids'])); ?></td></tr>
+    </tbody>
+</table>

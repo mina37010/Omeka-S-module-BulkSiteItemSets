@@ -1,0 +1,21 @@
+<?php echo $this->pageTitle($this->translate('Confirm Bulk Site Item Sets')); ?>
+
+<?php if (($report['mode'] ?? '') === 'replace'): ?>
+<p class="messages warning"><?php echo $this->translate('Replace will overwrite the current Browse Item Sets configuration for this site. Confirm that you have a backup before continuing.'); ?></p>
+<?php endif; ?>
+
+<?php echo $this->partial('bulk-site-item-sets/admin/report', ['report' => $report]); ?>
+
+<form method="post" action="<?php echo $this->url('admin/bulk-site-item-sets/confirm'); ?>">
+    <?php
+    $confirmForm->prepare();
+    echo $this->formRow($confirmForm->get('bulk_assign_csrf'));
+    ?>
+    <input type="hidden" name="site_id" value="<?php echo $this->escapeHtmlAttr($formData['site_id']); ?>">
+    <input type="hidden" name="source" value="<?php echo $this->escapeHtmlAttr($formData['source'] ?? 'all'); ?>">
+    <input type="hidden" name="mode" value="<?php echo $this->escapeHtmlAttr($formData['mode']); ?>">
+    <textarea name="item_set_query" hidden><?php echo $this->escapeHtml($formData['item_set_query'] ?? ''); ?></textarea>
+    <input type="hidden" name="dry_run" value="0">
+    <button type="submit"><?php echo $this->translate('Apply changes'); ?></button>
+    <a class="button" href="<?php echo $this->url('admin/bulk-site-item-sets'); ?>"><?php echo $this->translate('Cancel'); ?></a>
+</form>

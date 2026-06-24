@@ -1,0 +1,12 @@
+<?php echo $this->pageTitle($this->translate('Bulk Site Item Sets')); ?>
+
+<?php $form->prepare(); ?>
+<?php echo $this->form()->openTag($form); ?>
+<?php echo $this->formCollection($form); ?>
+<button type="submit"><?php echo $this->translate('Continue'); ?></button>
+<?php echo $this->form()->closeTag(); ?>
+
+<?php if ($report): ?>
+<h2><?php echo $this->translate('Dry Run'); ?></h2>
+<?php echo $this->partial('bulk-site-item-sets/admin/report', ['report' => $report]); ?>
+<?php endif; ?>
